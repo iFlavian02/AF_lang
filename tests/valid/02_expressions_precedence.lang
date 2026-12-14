@@ -1,0 +1,20 @@
+run {
+    var a: int := 10;
+    var b: int := 3;
+    var c: int := -a;
+    var d: int := -5 + 2 * 3 - 4 / 2 % 2;
+    var e: int := (a + b) * (a - b) - -(a % b);
+    var f: float := -1.5 + 2.5 * 4.0 / 2.0;
+    var eqCheck: bool := a == b;
+    var neqCheck: bool := a != b;
+    var cmpCheck: bool := (a < b) || (a <= b) || (a > b) || (a >= b);
+    var logic: bool := !false && true || !(a == b) && (a + 1 >= b * 2);
+    var text: string := "line \"quoted\"";
+
+    c := -d + (e * 2);
+    logic := !(eqCheck && neqCheck) || cmpCheck;
+    Print(c);
+    Print(f);
+    Print(logic);
+    Print(text);
+}

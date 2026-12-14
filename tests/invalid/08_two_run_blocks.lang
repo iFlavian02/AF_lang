@@ -1,0 +1,7 @@
+run {
+    Print(1);
+}
+
+run {
+    Print(2);
+}

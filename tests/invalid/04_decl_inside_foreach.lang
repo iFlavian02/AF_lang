@@ -1,0 +1,12 @@
+record Row {
+    id: int;
+}
+
+var rows: table<Row>;
+
+run {
+    foreach (r in rows) {
+        var copy: int := r.id;
+        Print(copy);
+    }
+}

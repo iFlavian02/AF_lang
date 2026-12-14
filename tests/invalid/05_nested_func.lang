@@ -1,0 +1,9 @@
+func outer() -> void {
+    func inner() -> void {
+        Print(1);
+    }
+}
+
+run {
+    outer();
+}

@@ -1,0 +1,5 @@
+record Item {
+    id: int;
+}
+
+var x: int := 5;

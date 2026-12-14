@@ -1,0 +1,39 @@
+record Address {
+    city: string;
+    zip: int;
+}
+
+record Person {
+    name: string;
+    age: int;
+    height: float;
+    active: bool;
+    addr: Address;
+}
+
+var globalCount: int := 1;
+var people: table<Person>;
+
+run {
+    var i: int := 42;
+    var f: float := 3.14;
+    var s: string := "Alice";
+    var b: bool := true;
+    var a: Address := Address { city: "Bucharest", zip: 10001 };
+    var p: Person := Person {
+        name: s,
+        age: i,
+        height: f,
+        active: b,
+        addr: Address { city: "Iasi", zip: 70000 }
+    };
+    var cityName: string := p.addr.city;
+    var personAge: int := p.age;
+
+    p.age := 43;
+    p.addr.city := a.city;
+    p.addr.zip := a.zip;
+    globalCount := globalCount + 1;
+    Print(cityName);
+    Print(personAge);
+}
