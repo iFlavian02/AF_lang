@@ -1,0 +1,33 @@
+record Book {
+    title: string;
+    pages: int;
+    rating: float;
+    available: bool;
+}
+
+var library: table<Book>;
+
+func isLong(b: Book) -> bool {
+    return b.pages > 300;
+}
+
+run {
+    var b1: Book = Book { title: "Dune", pages: 412, rating: 9.2, available: true };
+    var topBooks: table<Book>;
+
+    insert into library b1;
+    insert into library Book { title: "1984", pages: 328, rating: 9.0, available: false };
+
+    update library set available = true where pages >= 300;
+    topBooks = select from library (title, rating) where rating >= 9.0 && available;
+
+    foreach (b in library) {
+        if (isLong(b)) {
+            Print(b.title);
+        } else {
+            Print("Short book");
+        }
+    }
+
+    Show(topBooks);
+}
