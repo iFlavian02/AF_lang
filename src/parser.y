@@ -4,13 +4,15 @@
 int yylex();
 %}
 
-%token RECORD VAR FUNC RUN TABLE
-%token INT_TYPE FLOAT_TYPE STRING_TYPE BOOL_TYPE VOID_TYPE
-%token IF ELSE FOREACH IN RETURN PRINT SHOW
-%token INSERT INTO UPDATE SET DELETE SELECT FROM WHERE
-%token TRUE_LIT FALSE_LIT INT_LIT FLOAT_LIT STRING_LIT ID
-%token ASSIGN ARROW EQ NEQ LE GE LT GT AND OR NOT PLUS MINUS MUL DIV MOD
-%token LBRACE RBRACE LPAREN RPAREN SEMICOLON COLON COMMA DOT
+%define parse.error detailed
+
+%token RECORD "'record'" VAR "'var'" FUNC "'func'" RUN "'run'" TABLE "'table'"
+%token INT_TYPE "'int'" FLOAT_TYPE "'float'" STRING_TYPE "'string'" BOOL_TYPE "'bool'" VOID_TYPE "'void'"
+%token IF "'if'" ELSE "'else'" FOREACH "'foreach'" IN "'in'" RETURN "'return'" PRINT "'Print'" SHOW "'Show'"
+%token INSERT "'insert'" INTO "'into'" UPDATE "'update'" SET "'set'" DELETE "'delete'" SELECT "'select'" FROM "'from'" WHERE "'where'"
+%token TRUE_LIT "'true'" FALSE_LIT "'false'" INT_LIT "integer literal" FLOAT_LIT "float literal" STRING_LIT "string literal" ID "identifier"
+%token ASSIGN "'='" ARROW "'->'" EQ "'=='" NEQ "'!='" LE "'<='" GE "'>='" LT "'<'" GT "'>'" AND "'&&'" OR "'||'" NOT "'!'" PLUS "'+'" MINUS "'-'" MUL "'*'" DIV "'/'" MOD "'%'"
+%token LBRACE "'{'" RBRACE "'}'" LPAREN "'('" RPAREN "')'" SEMICOLON "';'" COLON "':'" COMMA "','" DOT "'.'"
 
 %left OR
 %left AND

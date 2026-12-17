@@ -12,15 +12,15 @@ record Task {
 }
 
 var tasks: table<Task>;
-var maxHours: float := 40.0;
+var maxHours: float = 40.0;
 
 func isOverdue(h: float, limit: float) -> bool {
     return h > limit;
 }
 
 func makeTask(tid: int, tname: string, hrs: float) -> Task {
-    var m: Meta := Meta { tag: "core", priority: 1 };
-    var t: Task := Task {
+    var m: Meta = Meta { tag: "core", priority: 1 };
+    var t: Task = Task {
         id: tid,
         title: tname,
         hours: hrs,
@@ -30,7 +30,7 @@ func makeTask(tid: int, tname: string, hrs: float) -> Task {
     return t;
 }
 
-var archivedCount: int := 0;
+var archivedCount: int = 0;
 
 func reportTask(t: Task) -> void {
     Print(t.title);
@@ -43,9 +43,9 @@ func reportTask(t: Task) -> void {
 }
 
 run {
-    var t1: Task := makeTask(1, "Lexer", 12.5);
+    var t1: Task = makeTask(1, "Lexer", 12.5);
     var pending: table<Task>;
-    var totalHours: float := 0.0;
+    var totalHours: float = 0.0;
 
     insert into tasks t1;
     insert into tasks Task {
@@ -56,11 +56,11 @@ run {
         meta: Meta { tag: "urgent", priority: 2 }
     };
 
-    update tasks set done := true, hours := 10.0 where id == 1;
-    pending := select from tasks (id, title, hours) where !done && hours >= 1.0;
+    update tasks set done = true, hours = 10.0 where id == 1;
+    pending = select from tasks (id, title, hours) where !done && hours >= 1.0;
 
     foreach (item in tasks) {
-        totalHours := totalHours + item.hours;
+        totalHours = totalHours + item.hours;
         if (item.meta.priority > 1 || item.hours > maxHours) {
             reportTask(item);
         }
@@ -69,7 +69,7 @@ run {
     delete from tasks where done == true;
     select from tasks (id, title);
 
-    archivedCount := archivedCount + 1;
+    archivedCount = archivedCount + 1;
     Print(totalHours);
     Print(-archivedCount);
     Show(pending);

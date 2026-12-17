@@ -2,4 +2,4 @@ record Item {
     id: int;
 }
 
-var x: int := 5;
+var x: int = 5;

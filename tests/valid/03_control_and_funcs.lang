@@ -11,30 +11,30 @@ func logBanner() -> void {
 }
 
 func doubleVal(x: int) -> int {
-    var res: int := x * 2;
+    var res: int = x * 2;
     return res;
 }
 
 func computeTotal(qty: int, unitPrice: float, discount: bool) -> float {
-    var total: float := unitPrice;
+    var total: float = unitPrice;
     if (qty > 1) {
-        total := unitPrice * 2.0;
+        total = unitPrice * 2.0;
     }
     if (discount) {
-        total := total - 1.0;
+        total = total - 1.0;
     } else {
-        total := total + 0.5;
+        total = total + 0.5;
     }
     return total;
 }
 
 run {
-    var count: int := 0;
-    var total: float := 0.0;
+    var count: int = 0;
+    var total: float = 0.0;
 
     logBanner();
-    count := doubleVal(4);
-    total := computeTotal(count, 12.5, true);
+    count = doubleVal(4);
+    total = computeTotal(count, 12.5, true);
 
     if (count > 5) {
         Print(count);

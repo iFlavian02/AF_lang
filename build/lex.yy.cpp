@@ -387,12 +387,12 @@ static const flex_int16_t yy_accept[147] =
     {   0,
         0,    0,   59,   57,   56,   56,   38,   57,   43,   57,
        46,   47,   41,   39,   50,   40,   51,   42,   53,   49,
-       48,   36,   28,   37,   55,   55,   55,   55,   55,   55,
+       48,   36,   35,   37,   55,   55,   55,   55,   55,   55,
        55,   55,   55,   55,   55,   55,   55,   55,   44,   57,
-       45,   56,   31,    0,   54,    0,   34,   29,    0,   53,
-       32,   30,   33,   55,   55,   55,   55,   55,   55,   55,
+       45,   56,   30,    0,   54,    0,   33,   28,    0,   53,
+       31,   29,   32,   55,   55,   55,   55,   55,   55,   55,
        55,   55,   55,   55,   11,   14,   55,   55,   55,   55,
-       55,   55,   55,   55,   55,   55,   35,   52,   55,   55,
+       55,   55,   55,   55,   55,   55,   34,   52,   55,   55,
        55,   55,   55,   55,   55,   55,   55,   55,   55,    6,
        55,   55,    4,   55,   21,   55,   55,   55,   55,    2,
 
@@ -990,42 +990,42 @@ YY_RULE_SETUP
 case 28:
 YY_RULE_SETUP
 #line 38 "src/lexer.l"
-{ return ASSIGN; }
+{ return ARROW; }
 	YY_BREAK
 case 29:
 YY_RULE_SETUP
 #line 39 "src/lexer.l"
-{ return ARROW; }
+{ return EQ; }
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
 #line 40 "src/lexer.l"
-{ return EQ; }
+{ return NEQ; }
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
 #line 41 "src/lexer.l"
-{ return NEQ; }
+{ return LE; }
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
 #line 42 "src/lexer.l"
-{ return LE; }
+{ return GE; }
 	YY_BREAK
 case 33:
 YY_RULE_SETUP
 #line 43 "src/lexer.l"
-{ return GE; }
+{ return AND; }
 	YY_BREAK
 case 34:
 YY_RULE_SETUP
 #line 44 "src/lexer.l"
-{ return AND; }
+{ return OR; }
 	YY_BREAK
 case 35:
 YY_RULE_SETUP
-#line 45 "src/lexer.l"
-{ return OR; }
+#line 46 "src/lexer.l"
+{ return ASSIGN; }
 	YY_BREAK
 case 36:
 YY_RULE_SETUP

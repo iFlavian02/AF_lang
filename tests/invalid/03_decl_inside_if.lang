@@ -1,6 +1,6 @@
 run {
     if (true) {
-        var x: int := 10;
+        var x: int = 10;
         Print(x);
     }
 }

@@ -1,33 +1,34 @@
-record Book {
-    title: string;
-    pages: int;
-    rating: float;
-    available: bool;
+record Student {
+    name: string;
+    age: int;
+    grade: float;
+    passed: bool;
 }
 
-var library: table<Book>;
+var students: table<Student>;
 
-func isLong(b: Book) -> bool {
-    return b.pages > 300;
+func isHonorRoll(s: Student) -> bool {
+    return s.grade >= 9.0;
 }
 
 run {
-    var b1: Book = Book { title: "Dune", pages: 412, rating: 9.2, available: true };
-    var topBooks: table<Book>;
+    var s1: Student = Student { name: "Ana", age: 20, grade: 9.5, passed: true };
+    var topStudents: table<Student>;
 
-    insert into library b1;
-    insert into library Book { title: "1984", pages: 328, rating: 9.0, available: false };
+    insert into students s1;
+    insert into students Student { name: "Ion", age: 21, grade: 8.8, passed: false };
 
-    update library set available = true where pages >= 300;
-    topBooks = select from library (title, rating) where rating >= 9.0 && available;
+    update students set passed = true where grade >= 5.0;
+    topStudents = select from students (name, grade) where grade >= 9.0 && passed;
+    select from students (name, age);
 
-    foreach (b in library) {
-        if (isLong(b)) {
-            Print(b.title);
+    foreach (s in students) {
+        if (isHonorRoll(s)) {
+            Print(s.name);
         } else {
-            Print("Short book");
+            Print("Regular student");
         }
     }
 
-    Show(topBooks);
+    Show(topStudents);
 }

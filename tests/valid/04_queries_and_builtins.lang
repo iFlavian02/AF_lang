@@ -8,21 +8,21 @@ record Student {
 var students: table<Student>;
 
 run {
-    var s1: Student := Student { id: 1, name: "Ana", grade: 9.5, passed: true };
-    var topStudents: table<Student> := select from students (id, name, grade) where grade >= 9.0;
+    var s1: Student = Student { id: 1, name: "Ana", grade: 9.5, passed: true };
+    var topStudents: table<Student> = select from students (id, name, grade) where grade >= 9.0;
     var allNames: table<Student>;
 
     insert into students s1;
     insert into students Student { id: 2, name: "Ion", grade: 4.5, passed: false };
 
-    update students set grade := 10.0;
-    update students set grade := 5.0, passed := true where id == 2;
+    update students set grade = 10.0;
+    update students set grade = 5.0, passed = true where id == 2;
 
     select from students (id, name);
     select from students (id, name, passed) where passed == true;
 
-    allNames := select from students (name);
-    topStudents := select from students (id, grade) where grade > 8.0 && passed;
+    allNames = select from students (name);
+    topStudents = select from students (id, grade) where grade > 8.0 && passed;
 
     delete from students where grade < 5.0;
     delete from students;

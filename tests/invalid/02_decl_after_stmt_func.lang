@@ -1,6 +1,6 @@
 func f(a: int) -> int {
     Print(a);
-    var b: int := a + 1;
+    var b: int = a + 1;
     return b;
 }
 

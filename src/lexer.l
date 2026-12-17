@@ -35,7 +35,6 @@
 "true"                      { return TRUE_LIT; }
 "false"                     { return FALSE_LIT; }
 
-"="                        { return ASSIGN; }
 "->"                        { return ARROW; }
 "=="                        { return EQ; }
 "!="                        { return NEQ; }
@@ -44,6 +43,7 @@
 "&&"                        { return AND; }
 "||"                        { return OR; }
 
+"="                         { return ASSIGN; }
 "<"                         { return LT; }
 ">"                         { return GT; }
 "!"                         { return NOT; }

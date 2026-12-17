@@ -3,11 +3,11 @@
 ## 1. Why the Grammar Has 0 Shift/Reduce and 0 Reduce/Reduce Conflicts
 
 - **Mandatory braces on `if` / `else`:** `if_stmt` requires `{ stmt_list }` on both branches (`IF LPAREN expr RPAREN LBRACE stmt_list RBRACE` and `... ELSE LBRACE stmt_list RBRACE`), eliminating the classic dangling-`else` shift/reduce conflict.
-- **Unified `lvalue` before `:=`:** Both simple variable assignments and dotted field assignments share `lvalue : ID | lvalue DOT ID`, with `lvalue ASSIGN expr SEMICOLON` and `lvalue ASSIGN select_query SEMICOLON`. The parser never has to guess between a variable and a record-field target before seeing `.` or `:=`.
+- **Unified `lvalue` before `=`:** Both simple variable assignments and dotted field assignments share `lvalue : ID | lvalue DOT ID`, with `lvalue ASSIGN expr SEMICOLON` and `lvalue ASSIGN select_query SEMICOLON`. The parser never has to guess between a variable and a record-field target before seeing `.` or `=`.
 - **Distinct 1-token lookahead after `ID`:**
   - `(` selects `func_call`
   - `{` selects a record literal (only valid inside `expr`)
-  - `.` or `:=` stays in `lvalue`
+  - `.` or `=` stays in `lvalue`
 - **Table-first queries & distinct leading keywords:** Every top-level declaration (`record`, `var`, `func`, `run`) and statement (`if`, `foreach`, `return`, `Print`, `Show`, `insert`, `update`, `delete`, `select`) starts with a unique keyword, keeping `FIRST` sets clean for LALR(1).
 - **Enforced at build time:** `Makefile` runs `bison -d -Wcounterexamples -Werror=conflicts-sr -Werror=conflicts-rr`, so any conflict fails the build immediately.
 

@@ -85,7 +85,7 @@ Deliverables:
 
 Match all keywords before ID ([a-zA-Z_][a-zA-Z0-9_]*).
 
-Match multi-char operators (:=, ->, ==, !=, <=, >=, &&, ||) before single-char operators.
+Match multi-char operators (->, ==, !=, <=, >=, &&, ||) before single-char operators.
 
 Match unsigned FLOAT_LIT ([0-9]+\.[0-9]+) before INT_LIT ([0-9]+). Do not include leading - in numeric literals so unary/binary subtraction stays unambiguous.
 
@@ -154,7 +154,7 @@ Run a static compliance check across src/.
 
 Create docs/phase1_qa.md summarizing short, crisp answers for live presentation questions:
 
-Why the grammar has 0 shift/reduce and 0 reduce/reduce conflicts (mandatory braces for if/else, lvalue unification before :=, table-first queries, distinct leading keywords).
+Why the grammar has 0 shift/reduce and 0 reduce/reduce conflicts (mandatory braces for if/else, lvalue unification before =, table-first queries, distinct leading keywords).
 
 How %left/%right/%nonassoc and %prec UMINUS resolve expression ambiguity in Bison's LALR(1) tables.
 

@@ -104,61 +104,61 @@ enum yysymbol_kind_t
   YYSYMBOL_YYEOF = 0,                      /* "end of file"  */
   YYSYMBOL_YYerror = 1,                    /* error  */
   YYSYMBOL_YYUNDEF = 2,                    /* "invalid token"  */
-  YYSYMBOL_RECORD = 3,                     /* RECORD  */
-  YYSYMBOL_VAR = 4,                        /* VAR  */
-  YYSYMBOL_FUNC = 5,                       /* FUNC  */
-  YYSYMBOL_RUN = 6,                        /* RUN  */
-  YYSYMBOL_TABLE = 7,                      /* TABLE  */
-  YYSYMBOL_INT_TYPE = 8,                   /* INT_TYPE  */
-  YYSYMBOL_FLOAT_TYPE = 9,                 /* FLOAT_TYPE  */
-  YYSYMBOL_STRING_TYPE = 10,               /* STRING_TYPE  */
-  YYSYMBOL_BOOL_TYPE = 11,                 /* BOOL_TYPE  */
-  YYSYMBOL_VOID_TYPE = 12,                 /* VOID_TYPE  */
-  YYSYMBOL_IF = 13,                        /* IF  */
-  YYSYMBOL_ELSE = 14,                      /* ELSE  */
-  YYSYMBOL_FOREACH = 15,                   /* FOREACH  */
-  YYSYMBOL_IN = 16,                        /* IN  */
-  YYSYMBOL_RETURN = 17,                    /* RETURN  */
-  YYSYMBOL_PRINT = 18,                     /* PRINT  */
-  YYSYMBOL_SHOW = 19,                      /* SHOW  */
-  YYSYMBOL_INSERT = 20,                    /* INSERT  */
-  YYSYMBOL_INTO = 21,                      /* INTO  */
-  YYSYMBOL_UPDATE = 22,                    /* UPDATE  */
-  YYSYMBOL_SET = 23,                       /* SET  */
-  YYSYMBOL_DELETE = 24,                    /* DELETE  */
-  YYSYMBOL_SELECT = 25,                    /* SELECT  */
-  YYSYMBOL_FROM = 26,                      /* FROM  */
-  YYSYMBOL_WHERE = 27,                     /* WHERE  */
-  YYSYMBOL_TRUE_LIT = 28,                  /* TRUE_LIT  */
-  YYSYMBOL_FALSE_LIT = 29,                 /* FALSE_LIT  */
-  YYSYMBOL_INT_LIT = 30,                   /* INT_LIT  */
-  YYSYMBOL_FLOAT_LIT = 31,                 /* FLOAT_LIT  */
-  YYSYMBOL_STRING_LIT = 32,                /* STRING_LIT  */
-  YYSYMBOL_ID = 33,                        /* ID  */
-  YYSYMBOL_ASSIGN = 34,                    /* ASSIGN  */
-  YYSYMBOL_ARROW = 35,                     /* ARROW  */
-  YYSYMBOL_EQ = 36,                        /* EQ  */
-  YYSYMBOL_NEQ = 37,                       /* NEQ  */
-  YYSYMBOL_LE = 38,                        /* LE  */
-  YYSYMBOL_GE = 39,                        /* GE  */
-  YYSYMBOL_LT = 40,                        /* LT  */
-  YYSYMBOL_GT = 41,                        /* GT  */
-  YYSYMBOL_AND = 42,                       /* AND  */
-  YYSYMBOL_OR = 43,                        /* OR  */
-  YYSYMBOL_NOT = 44,                       /* NOT  */
-  YYSYMBOL_PLUS = 45,                      /* PLUS  */
-  YYSYMBOL_MINUS = 46,                     /* MINUS  */
-  YYSYMBOL_MUL = 47,                       /* MUL  */
-  YYSYMBOL_DIV = 48,                       /* DIV  */
-  YYSYMBOL_MOD = 49,                       /* MOD  */
-  YYSYMBOL_LBRACE = 50,                    /* LBRACE  */
-  YYSYMBOL_RBRACE = 51,                    /* RBRACE  */
-  YYSYMBOL_LPAREN = 52,                    /* LPAREN  */
-  YYSYMBOL_RPAREN = 53,                    /* RPAREN  */
-  YYSYMBOL_SEMICOLON = 54,                 /* SEMICOLON  */
-  YYSYMBOL_COLON = 55,                     /* COLON  */
-  YYSYMBOL_COMMA = 56,                     /* COMMA  */
-  YYSYMBOL_DOT = 57,                       /* DOT  */
+  YYSYMBOL_RECORD = 3,                     /* "'record'"  */
+  YYSYMBOL_VAR = 4,                        /* "'var'"  */
+  YYSYMBOL_FUNC = 5,                       /* "'func'"  */
+  YYSYMBOL_RUN = 6,                        /* "'run'"  */
+  YYSYMBOL_TABLE = 7,                      /* "'table'"  */
+  YYSYMBOL_INT_TYPE = 8,                   /* "'int'"  */
+  YYSYMBOL_FLOAT_TYPE = 9,                 /* "'float'"  */
+  YYSYMBOL_STRING_TYPE = 10,               /* "'string'"  */
+  YYSYMBOL_BOOL_TYPE = 11,                 /* "'bool'"  */
+  YYSYMBOL_VOID_TYPE = 12,                 /* "'void'"  */
+  YYSYMBOL_IF = 13,                        /* "'if'"  */
+  YYSYMBOL_ELSE = 14,                      /* "'else'"  */
+  YYSYMBOL_FOREACH = 15,                   /* "'foreach'"  */
+  YYSYMBOL_IN = 16,                        /* "'in'"  */
+  YYSYMBOL_RETURN = 17,                    /* "'return'"  */
+  YYSYMBOL_PRINT = 18,                     /* "'Print'"  */
+  YYSYMBOL_SHOW = 19,                      /* "'Show'"  */
+  YYSYMBOL_INSERT = 20,                    /* "'insert'"  */
+  YYSYMBOL_INTO = 21,                      /* "'into'"  */
+  YYSYMBOL_UPDATE = 22,                    /* "'update'"  */
+  YYSYMBOL_SET = 23,                       /* "'set'"  */
+  YYSYMBOL_DELETE = 24,                    /* "'delete'"  */
+  YYSYMBOL_SELECT = 25,                    /* "'select'"  */
+  YYSYMBOL_FROM = 26,                      /* "'from'"  */
+  YYSYMBOL_WHERE = 27,                     /* "'where'"  */
+  YYSYMBOL_TRUE_LIT = 28,                  /* "'true'"  */
+  YYSYMBOL_FALSE_LIT = 29,                 /* "'false'"  */
+  YYSYMBOL_INT_LIT = 30,                   /* "integer literal"  */
+  YYSYMBOL_FLOAT_LIT = 31,                 /* "float literal"  */
+  YYSYMBOL_STRING_LIT = 32,                /* "string literal"  */
+  YYSYMBOL_ID = 33,                        /* "identifier"  */
+  YYSYMBOL_ASSIGN = 34,                    /* "'='"  */
+  YYSYMBOL_ARROW = 35,                     /* "'->'"  */
+  YYSYMBOL_EQ = 36,                        /* "'=='"  */
+  YYSYMBOL_NEQ = 37,                       /* "'!='"  */
+  YYSYMBOL_LE = 38,                        /* "'<='"  */
+  YYSYMBOL_GE = 39,                        /* "'>='"  */
+  YYSYMBOL_LT = 40,                        /* "'<'"  */
+  YYSYMBOL_GT = 41,                        /* "'>'"  */
+  YYSYMBOL_AND = 42,                       /* "'&&'"  */
+  YYSYMBOL_OR = 43,                        /* "'||'"  */
+  YYSYMBOL_NOT = 44,                       /* "'!'"  */
+  YYSYMBOL_PLUS = 45,                      /* "'+'"  */
+  YYSYMBOL_MINUS = 46,                     /* "'-'"  */
+  YYSYMBOL_MUL = 47,                       /* "'*'"  */
+  YYSYMBOL_DIV = 48,                       /* "'/'"  */
+  YYSYMBOL_MOD = 49,                       /* "'%'"  */
+  YYSYMBOL_LBRACE = 50,                    /* "'{'"  */
+  YYSYMBOL_RBRACE = 51,                    /* "'}'"  */
+  YYSYMBOL_LPAREN = 52,                    /* "'('"  */
+  YYSYMBOL_RPAREN = 53,                    /* "')'"  */
+  YYSYMBOL_SEMICOLON = 54,                 /* "';'"  */
+  YYSYMBOL_COLON = 55,                     /* "':'"  */
+  YYSYMBOL_COMMA = 56,                     /* "','"  */
+  YYSYMBOL_DOT = 57,                       /* "'.'"  */
   YYSYMBOL_UMINUS = 58,                    /* UMINUS  */
   YYSYMBOL_YYACCEPT = 59,                  /* $accept  */
   YYSYMBOL_program = 60,                   /* program  */
@@ -389,7 +389,7 @@ typedef int yy_state_fast_t;
 
 #define YY_ASSERT(E) ((void) (0 && (E)))
 
-#if !defined yyoverflow
+#if 1
 
 /* The parser invokes alloca or malloc; define the necessary symbols.  */
 
@@ -454,7 +454,7 @@ void free (void *); /* INFRINGES ON USER NAME SPACE */
 #   endif
 #  endif
 # endif
-#endif /* !defined yyoverflow */
+#endif /* 1 */
 
 #if (! defined yyoverflow \
      && (! defined __cplusplus \
@@ -583,52 +583,49 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_uint8 yyrline[] =
 {
-       0,    26,    26,    30,    31,    35,    36,    37,    41,    45,
-      46,    50,    54,    55,    56,    57,    58,    59,    63,    64,
-      68,    69,    70,    74,    78,    79,    83,    84,    88,    92,
-      96,    97,   101,   102,   106,   107,   108,   109,   110,   111,
-     112,   113,   114,   115,   116,   117,   118,   122,   123,   127,
-     131,   132,   136,   140,   141,   145,   146,   150,   151,   155,
-     159,   163,   164,   168,   169,   173,   174,   178,   182,   183,
-     184,   185,   186,   187,   188,   189,   190,   191,   192,   193,
-     194,   195,   196,   197,   198,   199,   200,   201,   202,   203,
-     204,   205
+       0,    28,    28,    32,    33,    37,    38,    39,    43,    47,
+      48,    52,    56,    57,    58,    59,    60,    61,    65,    66,
+      70,    71,    72,    76,    80,    81,    85,    86,    90,    94,
+      98,    99,   103,   104,   108,   109,   110,   111,   112,   113,
+     114,   115,   116,   117,   118,   119,   120,   124,   125,   129,
+     133,   134,   138,   142,   143,   147,   148,   152,   153,   157,
+     161,   165,   166,   170,   171,   175,   176,   180,   184,   185,
+     186,   187,   188,   189,   190,   191,   192,   193,   194,   195,
+     196,   197,   198,   199,   200,   201,   202,   203,   204,   205,
+     206,   207
 };
 #endif
 
 /** Accessing symbol of state STATE.  */
 #define YY_ACCESSING_SYMBOL(State) YY_CAST (yysymbol_kind_t, yystos[State])
 
-#if YYDEBUG || 0
+#if 1
 /* The user-facing name of the symbol whose (internal) number is
    YYSYMBOL.  No bounds checking.  */
 static const char *yysymbol_name (yysymbol_kind_t yysymbol) YY_ATTRIBUTE_UNUSED;
 
-/* YYTNAME[SYMBOL-NUM] -- String name of the symbol SYMBOL-NUM.
-   First, the terminals, then, starting at YYNTOKENS, nonterminals.  */
-static const char *const yytname[] =
-{
-  "\"end of file\"", "error", "\"invalid token\"", "RECORD", "VAR",
-  "FUNC", "RUN", "TABLE", "INT_TYPE", "FLOAT_TYPE", "STRING_TYPE",
-  "BOOL_TYPE", "VOID_TYPE", "IF", "ELSE", "FOREACH", "IN", "RETURN",
-  "PRINT", "SHOW", "INSERT", "INTO", "UPDATE", "SET", "DELETE", "SELECT",
-  "FROM", "WHERE", "TRUE_LIT", "FALSE_LIT", "INT_LIT", "FLOAT_LIT",
-  "STRING_LIT", "ID", "ASSIGN", "ARROW", "EQ", "NEQ", "LE", "GE", "LT",
-  "GT", "AND", "OR", "NOT", "PLUS", "MINUS", "MUL", "DIV", "MOD", "LBRACE",
-  "RBRACE", "LPAREN", "RPAREN", "SEMICOLON", "COLON", "COMMA", "DOT",
-  "UMINUS", "$accept", "program", "global_decl_list", "global_decl",
-  "record_def", "field_decl_list", "field_decl", "type", "return_type",
-  "var_decl", "func_def", "param_list_opt", "param_list", "param",
-  "run_block", "decl_list", "stmt_list", "stmt", "if_stmt", "foreach_stmt",
-  "lvalue", "func_call", "arg_list_opt", "arg_list", "update_list",
-  "update_item", "select_query", "id_list", "where_clause_opt",
-  "field_init_list", "field_init", "expr", YY_NULLPTR
-};
-
 static const char *
 yysymbol_name (yysymbol_kind_t yysymbol)
 {
-  return yytname[yysymbol];
+  static const char *const yy_sname[] =
+  {
+  "end of file", "error", "invalid token", "'record'", "'var'", "'func'",
+  "'run'", "'table'", "'int'", "'float'", "'string'", "'bool'", "'void'",
+  "'if'", "'else'", "'foreach'", "'in'", "'return'", "'Print'", "'Show'",
+  "'insert'", "'into'", "'update'", "'set'", "'delete'", "'select'",
+  "'from'", "'where'", "'true'", "'false'", "integer literal",
+  "float literal", "string literal", "identifier", "'='", "'->'", "'=='",
+  "'!='", "'<='", "'>='", "'<'", "'>'", "'&&'", "'||'", "'!'", "'+'",
+  "'-'", "'*'", "'/'", "'%'", "'{'", "'}'", "'('", "')'", "';'", "':'",
+  "','", "'.'", "UMINUS", "$accept", "program", "global_decl_list",
+  "global_decl", "record_def", "field_decl_list", "field_decl", "type",
+  "return_type", "var_decl", "func_def", "param_list_opt", "param_list",
+  "param", "run_block", "decl_list", "stmt_list", "stmt", "if_stmt",
+  "foreach_stmt", "lvalue", "func_call", "arg_list_opt", "arg_list",
+  "update_list", "update_item", "select_query", "id_list",
+  "where_clause_opt", "field_init_list", "field_init", "expr", YY_NULLPTR
+  };
+  return yy_sname[yysymbol];
 }
 #endif
 
@@ -1051,8 +1048,226 @@ int yydebug;
 #endif
 
 
+/* Context of a parse error.  */
+typedef struct
+{
+  yy_state_t *yyssp;
+  yysymbol_kind_t yytoken;
+} yypcontext_t;
+
+/* Put in YYARG at most YYARGN of the expected tokens given the
+   current YYCTX, and return the number of tokens stored in YYARG.  If
+   YYARG is null, return the number of expected tokens (guaranteed to
+   be less than YYNTOKENS).  Return YYENOMEM on memory exhaustion.
+   Return 0 if there are more than YYARGN expected tokens, yet fill
+   YYARG up to YYARGN. */
+static int
+yypcontext_expected_tokens (const yypcontext_t *yyctx,
+                            yysymbol_kind_t yyarg[], int yyargn)
+{
+  /* Actual size of YYARG. */
+  int yycount = 0;
+  int yyn = yypact[+*yyctx->yyssp];
+  if (!yypact_value_is_default (yyn))
+    {
+      /* Start YYX at -YYN if negative to avoid negative indexes in
+         YYCHECK.  In other words, skip the first -YYN actions for
+         this state because they are default actions.  */
+      int yyxbegin = yyn < 0 ? -yyn : 0;
+      /* Stay within bounds of both yycheck and yytname.  */
+      int yychecklim = YYLAST - yyn + 1;
+      int yyxend = yychecklim < YYNTOKENS ? yychecklim : YYNTOKENS;
+      int yyx;
+      for (yyx = yyxbegin; yyx < yyxend; ++yyx)
+        if (yycheck[yyx + yyn] == yyx && yyx != YYSYMBOL_YYerror
+            && !yytable_value_is_error (yytable[yyx + yyn]))
+          {
+            if (!yyarg)
+              ++yycount;
+            else if (yycount == yyargn)
+              return 0;
+            else
+              yyarg[yycount++] = YY_CAST (yysymbol_kind_t, yyx);
+          }
+    }
+  if (yyarg && yycount == 0 && 0 < yyargn)
+    yyarg[0] = YYSYMBOL_YYEMPTY;
+  return yycount;
+}
 
 
+
+
+#ifndef yystrlen
+# if defined __GLIBC__ && defined _STRING_H
+#  define yystrlen(S) (YY_CAST (YYPTRDIFF_T, strlen (S)))
+# else
+/* Return the length of YYSTR.  */
+static YYPTRDIFF_T
+yystrlen (const char *yystr)
+{
+  YYPTRDIFF_T yylen;
+  for (yylen = 0; yystr[yylen]; yylen++)
+    continue;
+  return yylen;
+}
+# endif
+#endif
+
+#ifndef yystpcpy
+# if defined __GLIBC__ && defined _STRING_H && defined _GNU_SOURCE
+#  define yystpcpy stpcpy
+# else
+/* Copy YYSRC to YYDEST, returning the address of the terminating '\0' in
+   YYDEST.  */
+static char *
+yystpcpy (char *yydest, const char *yysrc)
+{
+  char *yyd = yydest;
+  const char *yys = yysrc;
+
+  while ((*yyd++ = *yys++) != '\0')
+    continue;
+
+  return yyd - 1;
+}
+# endif
+#endif
+
+
+
+static int
+yy_syntax_error_arguments (const yypcontext_t *yyctx,
+                           yysymbol_kind_t yyarg[], int yyargn)
+{
+  /* Actual size of YYARG. */
+  int yycount = 0;
+  /* There are many possibilities here to consider:
+     - If this state is a consistent state with a default action, then
+       the only way this function was invoked is if the default action
+       is an error action.  In that case, don't check for expected
+       tokens because there are none.
+     - The only way there can be no lookahead present (in yychar) is if
+       this state is a consistent state with a default action.  Thus,
+       detecting the absence of a lookahead is sufficient to determine
+       that there is no unexpected or expected token to report.  In that
+       case, just report a simple "syntax error".
+     - Don't assume there isn't a lookahead just because this state is a
+       consistent state with a default action.  There might have been a
+       previous inconsistent state, consistent state with a non-default
+       action, or user semantic action that manipulated yychar.
+     - Of course, the expected token list depends on states to have
+       correct lookahead information, and it depends on the parser not
+       to perform extra reductions after fetching a lookahead from the
+       scanner and before detecting a syntax error.  Thus, state merging
+       (from LALR or IELR) and default reductions corrupt the expected
+       token list.  However, the list is correct for canonical LR with
+       one exception: it will still contain any token that will not be
+       accepted due to an error action in a later state.
+  */
+  if (yyctx->yytoken != YYSYMBOL_YYEMPTY)
+    {
+      int yyn;
+      if (yyarg)
+        yyarg[yycount] = yyctx->yytoken;
+      ++yycount;
+      yyn = yypcontext_expected_tokens (yyctx,
+                                        yyarg ? yyarg + 1 : yyarg, yyargn - 1);
+      if (yyn == YYENOMEM)
+        return YYENOMEM;
+      else
+        yycount += yyn;
+    }
+  return yycount;
+}
+
+/* Copy into *YYMSG, which is of size *YYMSG_ALLOC, an error message
+   about the unexpected token YYTOKEN for the state stack whose top is
+   YYSSP.
+
+   Return 0 if *YYMSG was successfully written.  Return -1 if *YYMSG is
+   not large enough to hold the message.  In that case, also set
+   *YYMSG_ALLOC to the required number of bytes.  Return YYENOMEM if the
+   required number of bytes is too large to store.  */
+static int
+yysyntax_error (YYPTRDIFF_T *yymsg_alloc, char **yymsg,
+                const yypcontext_t *yyctx)
+{
+  enum { YYARGS_MAX = 5 };
+  /* Internationalized format string. */
+  const char *yyformat = YY_NULLPTR;
+  /* Arguments of yyformat: reported tokens (one for the "unexpected",
+     one per "expected"). */
+  yysymbol_kind_t yyarg[YYARGS_MAX];
+  /* Cumulated lengths of YYARG.  */
+  YYPTRDIFF_T yysize = 0;
+
+  /* Actual size of YYARG. */
+  int yycount = yy_syntax_error_arguments (yyctx, yyarg, YYARGS_MAX);
+  if (yycount == YYENOMEM)
+    return YYENOMEM;
+
+  switch (yycount)
+    {
+#define YYCASE_(N, S)                       \
+      case N:                               \
+        yyformat = S;                       \
+        break
+    default: /* Avoid compiler warnings. */
+      YYCASE_(0, YY_("syntax error"));
+      YYCASE_(1, YY_("syntax error, unexpected %s"));
+      YYCASE_(2, YY_("syntax error, unexpected %s, expecting %s"));
+      YYCASE_(3, YY_("syntax error, unexpected %s, expecting %s or %s"));
+      YYCASE_(4, YY_("syntax error, unexpected %s, expecting %s or %s or %s"));
+      YYCASE_(5, YY_("syntax error, unexpected %s, expecting %s or %s or %s or %s"));
+#undef YYCASE_
+    }
+
+  /* Compute error message size.  Don't count the "%s"s, but reserve
+     room for the terminator.  */
+  yysize = yystrlen (yyformat) - 2 * yycount + 1;
+  {
+    int yyi;
+    for (yyi = 0; yyi < yycount; ++yyi)
+      {
+        YYPTRDIFF_T yysize1
+          = yysize + yystrlen (yysymbol_name (yyarg[yyi]));
+        if (yysize <= yysize1 && yysize1 <= YYSTACK_ALLOC_MAXIMUM)
+          yysize = yysize1;
+        else
+          return YYENOMEM;
+      }
+  }
+
+  if (*yymsg_alloc < yysize)
+    {
+      *yymsg_alloc = 2 * yysize;
+      if (! (yysize <= *yymsg_alloc
+             && *yymsg_alloc <= YYSTACK_ALLOC_MAXIMUM))
+        *yymsg_alloc = YYSTACK_ALLOC_MAXIMUM;
+      return -1;
+    }
+
+  /* Avoid sprintf, as that infringes on the user's name space.
+     Don't have undefined behavior even if the translation
+     produced a string with the wrong number of "%s"s.  */
+  {
+    char *yyp = *yymsg;
+    int yyi = 0;
+    while ((*yyp = *yyformat) != '\0')
+      if (*yyp == '%' && yyformat[1] == 's' && yyi < yycount)
+        {
+          yyp = yystpcpy (yyp, yysymbol_name (yyarg[yyi++]));
+          yyformat += 2;
+        }
+      else
+        {
+          ++yyp;
+          ++yyformat;
+        }
+  }
+  return 0;
+}
 
 
 /*-----------------------------------------------.
@@ -1121,7 +1336,10 @@ yyparse (void)
      action routines.  */
   YYSTYPE yyval;
 
-
+  /* Buffer for error messages, and its allocated size.  */
+  char yymsgbuf[128];
+  char *yymsg = yymsgbuf;
+  YYPTRDIFF_T yymsg_alloc = sizeof yymsgbuf;
 
 #define YYPOPSTACK(N)   (yyvsp -= (N), yyssp -= (N))
 
@@ -1332,7 +1550,7 @@ yyreduce:
   switch (yyn)
     {
 
-#line 1336 "build/parser.tab.cpp"
+#line 1554 "build/parser.tab.cpp"
 
       default: break;
     }
@@ -1379,7 +1597,37 @@ yyerrlab:
   if (!yyerrstatus)
     {
       ++yynerrs;
-      yyerror (YY_("syntax error"));
+      {
+        yypcontext_t yyctx
+          = {yyssp, yytoken};
+        char const *yymsgp = YY_("syntax error");
+        int yysyntax_error_status;
+        yysyntax_error_status = yysyntax_error (&yymsg_alloc, &yymsg, &yyctx);
+        if (yysyntax_error_status == 0)
+          yymsgp = yymsg;
+        else if (yysyntax_error_status == -1)
+          {
+            if (yymsg != yymsgbuf)
+              YYSTACK_FREE (yymsg);
+            yymsg = YY_CAST (char *,
+                             YYSTACK_ALLOC (YY_CAST (YYSIZE_T, yymsg_alloc)));
+            if (yymsg)
+              {
+                yysyntax_error_status
+                  = yysyntax_error (&yymsg_alloc, &yymsg, &yyctx);
+                yymsgp = yymsg;
+              }
+            else
+              {
+                yymsg = yymsgbuf;
+                yymsg_alloc = sizeof yymsgbuf;
+                yysyntax_error_status = YYENOMEM;
+              }
+          }
+        yyerror (yymsgp);
+        if (yysyntax_error_status == YYENOMEM)
+          YYNOMEM;
+      }
     }
 
   if (yyerrstatus == 3)
@@ -1521,9 +1769,10 @@ yyreturnlab:
   if (yyss != yyssa)
     YYSTACK_FREE (yyss);
 #endif
-
+  if (yymsg != yymsgbuf)
+    YYSTACK_FREE (yymsg);
   return yyresult;
 }
 
-#line 208 "src/parser.y"
+#line 210 "src/parser.y"
 

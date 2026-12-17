@@ -1,5 +1,5 @@
 run {
-    var x: int := 1;
+    var x: int = 1;
     Print(x);
-    var y: int := 2;
+    var y: int = 2;
 }
