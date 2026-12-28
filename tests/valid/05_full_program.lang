@@ -11,6 +11,12 @@ record Task {
     meta: Meta;
 }
 
+record TaskSummary {
+    id: int;
+    title: string;
+    hours: float;
+}
+
 var tasks: table<Task>;
 var maxHours: float = 40.0;
 
@@ -44,8 +50,9 @@ func reportTask(t: Task) -> void {
 
 run {
     var t1: Task = makeTask(1, "Lexer", 12.5);
-    var pending: table<Task>;
+    var pending: table<TaskSummary>;
     var totalHours: float = 0.0;
+    var item: Task;
 
     insert into tasks t1;
     insert into tasks Task {

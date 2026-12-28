@@ -44,6 +44,19 @@
 #if YYDEBUG
 extern int yydebug;
 #endif
+/* "%code requires" blocks.  */
+#line 1 "src/parser.y"
+
+#include <string>
+#include <vector>
+
+class Compiler;
+class ASTNode;
+struct TypeInfo;
+struct FieldInit;
+struct ParamInfo;
+
+#line 60 "build/parser.tab.hpp"
 
 /* Token kinds.  */
 #ifndef YYTOKENTYPE
@@ -116,7 +129,22 @@ extern int yydebug;
 
 /* Value type.  */
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
-typedef int YYSTYPE;
+union YYSTYPE
+{
+#line 28 "src/parser.y"
+
+    std::string* strVal;
+    TypeInfo* typeVal;
+    ASTNode* nodeVal;
+    std::vector<ASTNode*>* nodeListVal;
+    std::vector<std::string>* strListVal;
+    std::vector<FieldInit>* fieldInitListVal;
+    FieldInit* fieldInitVal;
+
+#line 145 "build/parser.tab.hpp"
+
+};
+typedef union YYSTYPE YYSTYPE;
 # define YYSTYPE_IS_TRIVIAL 1
 # define YYSTYPE_IS_DECLARED 1
 #endif
@@ -125,7 +153,7 @@ typedef int YYSTYPE;
 extern YYSTYPE yylval;
 
 
-int yyparse (void);
+int yyparse (Compiler& compiler);
 
 
 #endif /* !YY_YY_BUILD_PARSER_TAB_HPP_INCLUDED  */

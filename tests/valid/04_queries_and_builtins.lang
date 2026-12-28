@@ -5,12 +5,28 @@ record Student {
     passed: bool;
 }
 
+record StudentBrief {
+    id: int;
+    name: string;
+    grade: float;
+}
+
+record StudentName {
+    name: string;
+}
+
+record StudentScore {
+    id: int;
+    grade: float;
+}
+
 var students: table<Student>;
 
 run {
     var s1: Student = Student { id: 1, name: "Ana", grade: 9.5, passed: true };
-    var topStudents: table<Student> = select from students (id, name, grade) where grade >= 9.0;
-    var allNames: table<Student>;
+    var topStudents: table<StudentBrief> = select from students (id, name, grade) where grade >= 9.0;
+    var allNames: table<StudentName>;
+    var topScores: table<StudentScore>;
 
     insert into students s1;
     insert into students Student { id: 2, name: "Ion", grade: 4.5, passed: false };
@@ -22,7 +38,7 @@ run {
     select from students (id, name, passed) where passed == true;
 
     allNames = select from students (name);
-    topStudents = select from students (id, grade) where grade > 8.0 && passed;
+    topScores = select from students (id, grade) where grade > 8.0 && passed;
 
     delete from students where grade < 5.0;
     delete from students;
@@ -32,4 +48,5 @@ run {
     Show(students);
     Show(topStudents);
     Show(allNames);
+    Show(topScores);
 }

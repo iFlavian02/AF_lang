@@ -31,6 +31,7 @@ func computeTotal(qty: int, unitPrice: float, discount: bool) -> float {
 run {
     var count: int = 0;
     var total: float = 0.0;
+    var item: Item;
 
     logBanner();
     count = doubleVal(4);

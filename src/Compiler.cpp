@@ -897,6 +897,273 @@ void Compiler::finishProgram(std::vector<ASTNode*>* globalInitASTs, std::vector<
     delete runStmtASTs;
 }
 
+void Compiler::finishRecordScope(std::string* name) {
+    delete name;
+    exitRecordScope();
+}
+
+void Compiler::addRecordField(std::string* name, TypeInfo* type, int line) {
+    if (name != nullptr && type != nullptr) {
+        addRecordField(*name, *type, line);
+    }
+    delete name;
+    delete type;
+}
+
+void Compiler::addFuncParam(std::string* name, TypeInfo* type, int line) {
+    if (name != nullptr && type != nullptr) {
+        addFuncParam(*name, *type, line);
+    }
+    delete name;
+    delete type;
+}
+
+void Compiler::finishFunc(std::string* name, TypeInfo* returnType, std::vector<ASTNode*>* decls, std::vector<ASTNode*>* stmts) {
+    delete name;
+    delete returnType;
+    freeNodes(decls);
+    freeNodes(stmts);
+    exitScope();
+}
+
+std::vector<ASTNode*>* Compiler::finishRunBlock(std::vector<ASTNode*>* decls, std::vector<ASTNode*>* stmts) {
+    exitScope();
+    return concatNodes(decls, stmts);
+}
+
+ASTNode* Compiler::declareVar(std::string* name, TypeInfo* type, ASTNode* initAST, int line) {
+    ASTNode* result = nullptr;
+    if (name != nullptr && type != nullptr) {
+        result = declareVar(*name, *type, initAST, line);
+    } else {
+        delete initAST;
+    }
+    delete name;
+    delete type;
+    return result;
+}
+
+ASTNode* Compiler::makeConstNode(const TypeInfo& type, std::string* text, int line) {
+    ASTNode* node = makeConstNode(type, text != nullptr ? *text : std::string(), line);
+    delete text;
+    return node;
+}
+
+ASTNode* Compiler::makeIdNode(std::string* name, int line) {
+    ASTNode* node = makeIdNode(name != nullptr ? *name : std::string(), line);
+    delete name;
+    return node;
+}
+
+ASTNode* Compiler::makeFieldAccessNode(ASTNode* baseNode, std::string* field, int line) {
+    ASTNode* node = makeFieldAccessNode(baseNode, field != nullptr ? *field : std::string(), line);
+    delete field;
+    return node;
+}
+
+ASTNode* Compiler::makeRecordLitNode(std::string* recName, std::vector<FieldInit>* fieldInits, int line) {
+    std::vector<FieldInit> empty;
+    ASTNode* node = makeRecordLitNode(recName != nullptr ? *recName : std::string(),
+                                      fieldInits != nullptr ? *fieldInits : empty,
+                                      line);
+    delete recName;
+    delete fieldInits;
+    return node;
+}
+
+ASTNode* Compiler::checkFuncCall(std::string* name, std::vector<ASTNode*>* argASTs, int line) {
+    std::vector<ASTNode*> empty;
+    ASTNode* node = checkFuncCall(name != nullptr ? *name : std::string(),
+                                  argASTs != nullptr ? *argASTs : empty,
+                                  line);
+    delete name;
+    delete argASTs;
+    return node;
+}
+
+void Compiler::finishIf(ASTNode* condAST, std::vector<ASTNode*>* thenStmts, std::vector<ASTNode*>* elseStmts, int line) {
+    int condLine = (condAST != nullptr && condAST->line > 0) ? condAST->line : line;
+    checkIfCondition(condAST, condLine);
+    freeNodes(thenStmts);
+    freeNodes(elseStmts);
+}
+
+void Compiler::finishForeach(std::string* iterVar, std::string* tableVar, std::vector<ASTNode*>* bodyStmts) {
+    delete iterVar;
+    delete tableVar;
+    freeNodes(bodyStmts);
+}
+
+ASTNode* Compiler::checkReturnAndDiscard(ASTNode* exprAST, int line) {
+    checkReturn(exprAST, line);
+    return nullptr;
+}
+
+ASTNode* Compiler::makeInsertNode(std::string* tableName, ASTNode* recordExprAST, int line) {
+    ASTNode* node = makeInsertNode(tableName != nullptr ? *tableName : std::string(), recordExprAST, line);
+    delete tableName;
+    return node;
+}
+
+ASTNode* Compiler::makeUpdateFieldNode(std::string* fieldName, ASTNode* exprAST, int line) {
+    ASTNode* node = makeUpdateFieldNode(fieldName != nullptr ? *fieldName : std::string(), exprAST, line);
+    delete fieldName;
+    return node;
+}
+
+ASTNode* Compiler::finishUpdate(std::string* tableName, std::vector<ASTNode*>* updateFields, ASTNode* condAST, int line) {
+    std::vector<ASTNode*> empty;
+    ASTNode* node = makeUpdateNode(tableName != nullptr ? *tableName : std::string(),
+                                   updateFields != nullptr ? *updateFields : empty,
+                                   condAST,
+                                   line);
+    delete tableName;
+    delete updateFields;
+    exitScope();
+    return node;
+}
+
+ASTNode* Compiler::finishDelete(std::string* tableName, ASTNode* condAST, int line) {
+    ASTNode* node = makeDeleteNode(tableName != nullptr ? *tableName : std::string(), condAST, line);
+    delete tableName;
+    exitScope();
+    return node;
+}
+
+ASTNode* Compiler::finishSelect(std::string* tableName, std::vector<std::string>* fields, ASTNode* condAST, int line) {
+    std::vector<std::string> empty;
+    ASTNode* node = makeSelectNode(tableName != nullptr ? *tableName : std::string(),
+                                   fields != nullptr ? *fields : empty,
+                                   condAST,
+                                   line);
+    delete tableName;
+    delete fields;
+    exitScope();
+    return node;
+}
+
+TypeInfo* Compiler::makeType(const TypeInfo& type) {
+    return new TypeInfo(type);
+}
+
+TypeInfo* Compiler::makeRecordType(std::string* name) {
+    TypeInfo* type = new TypeInfo(TypeInfo::makeRecord(name != nullptr ? *name : std::string()));
+    delete name;
+    return type;
+}
+
+TypeInfo* Compiler::makeTableType(std::string* name) {
+    TypeInfo* type = new TypeInfo(TypeInfo::makeTable(name != nullptr ? *name : std::string()));
+    delete name;
+    return type;
+}
+
+std::vector<ASTNode*>* Compiler::makeNodeList() {
+    return new std::vector<ASTNode*>();
+}
+
+std::vector<ASTNode*>* Compiler::makeNodeList(ASTNode* first) {
+    auto* list = new std::vector<ASTNode*>();
+    if (first != nullptr) {
+        list->push_back(first);
+    }
+    return list;
+}
+
+std::vector<ASTNode*>* Compiler::appendNode(std::vector<ASTNode*>* list, ASTNode* node) {
+    if (list == nullptr) {
+        list = new std::vector<ASTNode*>();
+    }
+    if (node != nullptr) {
+        list->push_back(node);
+    }
+    return list;
+}
+
+std::vector<ASTNode*>* Compiler::concatNodes(std::vector<ASTNode*>* first, std::vector<ASTNode*>* second) {
+    if (first == nullptr) {
+        first = new std::vector<ASTNode*>();
+    }
+    if (second != nullptr) {
+        for (ASTNode* node : *second) {
+            if (node != nullptr) {
+                first->push_back(node);
+            }
+        }
+        delete second;
+    }
+    return first;
+}
+
+std::vector<std::string>* Compiler::makeStringList(std::string* first) {
+    auto* list = new std::vector<std::string>();
+    if (first != nullptr) {
+        list->push_back(*first);
+        delete first;
+    }
+    return list;
+}
+
+std::vector<std::string>* Compiler::appendString(std::vector<std::string>* list, std::string* item) {
+    if (list == nullptr) {
+        list = new std::vector<std::string>();
+    }
+    if (item != nullptr) {
+        list->push_back(*item);
+        delete item;
+    }
+    return list;
+}
+
+FieldInit* Compiler::makeFieldInit(std::string* name, ASTNode* value, int line) {
+    auto* init = new FieldInit{name != nullptr ? *name : std::string(), value, line};
+    delete name;
+    return init;
+}
+
+std::vector<FieldInit>* Compiler::makeFieldInitList(FieldInit* first) {
+    auto* list = new std::vector<FieldInit>();
+    if (first != nullptr) {
+        list->push_back(*first);
+        delete first;
+    }
+    return list;
+}
+
+std::vector<FieldInit>* Compiler::appendFieldInit(std::vector<FieldInit>* list, FieldInit* item) {
+    if (list == nullptr) {
+        list = new std::vector<FieldInit>();
+    }
+    if (item != nullptr) {
+        list->push_back(*item);
+        delete item;
+    }
+    return list;
+}
+
+ASTNode* Compiler::discardNode(ASTNode* node) {
+    delete node;
+    return nullptr;
+}
+
+void Compiler::freeFieldInit(FieldInit* item) {
+    if (item == nullptr) {
+        return;
+    }
+    delete item->value;
+    delete item;
+}
+
+void Compiler::freeFieldInits(std::vector<FieldInit>* items) {
+    if (items == nullptr) {
+        return;
+    }
+    for (FieldInit& fi : *items) {
+        delete fi.value;
+    }
+    delete items;
+}
+
 void Compiler::freeNode(ASTNode* node) {
     delete node;
 }

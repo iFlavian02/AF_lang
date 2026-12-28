@@ -11,9 +11,10 @@ if [[ ! -x "$BIN" ]]; then
     exit 1
 fi
 
+work_dir="$(mktemp -d)"
 stdout_file="$(mktemp)"
 stderr_file="$(mktemp)"
-trap 'rm -f "$stdout_file" "$stderr_file"' EXIT
+trap 'rm -rf "$work_dir" "$stdout_file" "$stderr_file"' EXIT
 
 shopt -s nullglob
 
@@ -24,20 +25,19 @@ invalid_passed=0
 
 for file in "$VALID_DIR"/*.lang; do
     valid_total=$((valid_total + 1))
-    "$BIN" "$file" >"$stdout_file" 2>"$stderr_file"
+    (cd "$work_dir" && "$BIN" "$file") >"$stdout_file" 2>"$stderr_file"
     rc=$?
-    out="$(cat "$stdout_file")"
-    if [[ $rc -eq 0 && "$out" == "OK" && ! -s "$stderr_file" ]]; then
+    if [[ $rc -eq 0 && ! -s "$stderr_file" ]]; then
         valid_passed=$((valid_passed + 1))
         echo "[PASS] valid/$(basename "$file")"
     else
-        echo "[FAIL] valid/$(basename "$file") (exit=$rc, stdout='$out', stderr='$(cat "$stderr_file")')"
+        echo "[FAIL] valid/$(basename "$file") (exit=$rc, stdout='$(cat "$stdout_file")', stderr='$(cat "$stderr_file")')"
     fi
 done
 
 for file in "$INVALID_DIR"/*.lang; do
     invalid_total=$((invalid_total + 1))
-    "$BIN" "$file" >"$stdout_file" 2>"$stderr_file"
+    (cd "$work_dir" && "$BIN" "$file") >"$stdout_file" 2>"$stderr_file"
     rc=$?
     if [[ $rc -eq 1 && -s "$stderr_file" ]] && grep -Eiq 'line[[:space:]]+[0-9]+' "$stderr_file"; then
         invalid_passed=$((invalid_passed + 1))

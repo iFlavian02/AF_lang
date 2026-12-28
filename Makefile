@@ -8,7 +8,8 @@ TARGET := build/lang
 PARSER_CPP := build/parser.tab.cpp
 PARSER_HPP := build/parser.tab.hpp
 LEXER_CPP := build/lex.yy.cpp
-SRCS := src/main.cpp src/ErrorHandler.cpp $(PARSER_CPP) $(LEXER_CPP)
+HEADERS := $(wildcard src/*.hpp)
+SRCS := src/main.cpp src/ErrorHandler.cpp src/Types.cpp src/Value.cpp src/SymTable.cpp src/AST.cpp src/Compiler.cpp $(PARSER_CPP) $(LEXER_CPP)
 
 .PHONY: all clean test
 
@@ -24,7 +25,7 @@ $(LEXER_CPP): src/lexer.l $(PARSER_HPP)
 	mkdir -p build
 	$(FLEX) -o $(LEXER_CPP) src/lexer.l
 
-$(TARGET): $(SRCS) $(PARSER_HPP)
+$(TARGET): $(SRCS) $(HEADERS) $(PARSER_HPP)
 	mkdir -p build
 	$(CXX) $(CXXFLAGS) $(SRCS) -o $(TARGET)
 

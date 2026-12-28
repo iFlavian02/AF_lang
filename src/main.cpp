@@ -1,10 +1,12 @@
+#include "Compiler.hpp"
 #include "ErrorHandler.hpp"
+#include "parser.tab.hpp"
 
 #include <cstdio>
 #include <iostream>
 
 extern FILE* yyin;
-int yyparse();
+extern int yylex_destroy();
 
 int main(int argc, char* argv[]) {
     if (argc < 2) {
@@ -18,12 +20,17 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
+    Compiler compiler;
     yyin = file;
-    int parseResult = yyparse();
+    int parseResult = yyparse(compiler);
     std::fclose(file);
+    yylex_destroy();
 
-    if (parseResult == 0 && getSyntaxErrorCount() == 0) {
-        std::cout << "OK\n";
+    if (parseResult == 0 &&
+        getSyntaxErrorCount() == 0 &&
+        compiler.getSyntaxErrorCount() == 0 &&
+        compiler.getSemanticErrorCount() == 0 &&
+        !compiler.hasRuntimeError()) {
         return 0;
     }
 

@@ -69,6 +69,41 @@ public:
     void finishProgram(const std::vector<ASTNode*>& globalInitASTs, const std::vector<ASTNode*>& runStmtASTs);
     void finishProgram(std::vector<ASTNode*>* globalInitASTs, std::vector<ASTNode*>* runStmtASTs);
 
+    void finishRecordScope(std::string* name);
+    void addRecordField(std::string* name, TypeInfo* type, int line);
+    void addFuncParam(std::string* name, TypeInfo* type, int line);
+    void finishFunc(std::string* name, TypeInfo* returnType, std::vector<ASTNode*>* decls, std::vector<ASTNode*>* stmts);
+    std::vector<ASTNode*>* finishRunBlock(std::vector<ASTNode*>* decls, std::vector<ASTNode*>* stmts);
+    ASTNode* declareVar(std::string* name, TypeInfo* type, ASTNode* initAST, int line);
+    ASTNode* makeConstNode(const TypeInfo& type, std::string* text, int line);
+    ASTNode* makeIdNode(std::string* name, int line);
+    ASTNode* makeFieldAccessNode(ASTNode* baseNode, std::string* field, int line);
+    ASTNode* makeRecordLitNode(std::string* recName, std::vector<FieldInit>* fieldInits, int line);
+    ASTNode* checkFuncCall(std::string* name, std::vector<ASTNode*>* argASTs, int line);
+    void finishIf(ASTNode* condAST, std::vector<ASTNode*>* thenStmts, std::vector<ASTNode*>* elseStmts, int line);
+    void finishForeach(std::string* iterVar, std::string* tableVar, std::vector<ASTNode*>* bodyStmts);
+    ASTNode* checkReturnAndDiscard(ASTNode* exprAST, int line);
+    ASTNode* makeInsertNode(std::string* tableName, ASTNode* recordExprAST, int line);
+    ASTNode* makeUpdateFieldNode(std::string* fieldName, ASTNode* exprAST, int line);
+    ASTNode* finishUpdate(std::string* tableName, std::vector<ASTNode*>* updateFields, ASTNode* condAST, int line);
+    ASTNode* finishDelete(std::string* tableName, ASTNode* condAST, int line);
+    ASTNode* finishSelect(std::string* tableName, std::vector<std::string>* fields, ASTNode* condAST, int line);
+
+    static TypeInfo* makeType(const TypeInfo& type);
+    static TypeInfo* makeRecordType(std::string* name);
+    static TypeInfo* makeTableType(std::string* name);
+    static std::vector<ASTNode*>* makeNodeList();
+    static std::vector<ASTNode*>* makeNodeList(ASTNode* first);
+    static std::vector<ASTNode*>* appendNode(std::vector<ASTNode*>* list, ASTNode* node);
+    static std::vector<ASTNode*>* concatNodes(std::vector<ASTNode*>* first, std::vector<ASTNode*>* second);
+    static std::vector<std::string>* makeStringList(std::string* first);
+    static std::vector<std::string>* appendString(std::vector<std::string>* list, std::string* item);
+    static FieldInit* makeFieldInit(std::string* name, ASTNode* value, int line);
+    static std::vector<FieldInit>* makeFieldInitList(FieldInit* first);
+    static std::vector<FieldInit>* appendFieldInit(std::vector<FieldInit>* list, FieldInit* item);
+    static ASTNode* discardNode(ASTNode* node);
+    static void freeFieldInit(FieldInit* item);
+    static void freeFieldInits(std::vector<FieldInit>* items);
     static void freeNode(ASTNode* node);
     static void freeNodes(std::vector<ASTNode*>* nodes);
 

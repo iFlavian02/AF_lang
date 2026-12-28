@@ -3,6 +3,45 @@
 %{
 #include "ErrorHandler.hpp"
 #include "parser.tab.hpp"
+
+#include <cstddef>
+#include <string>
+
+static std::string* unescapeString(const char* text, int len) {
+    auto* result = new std::string();
+    if (len < 2) {
+        return result;
+    }
+    result->reserve(static_cast<std::size_t>(len - 2));
+    for (int i = 1; i < len - 1; ++i) {
+        if (text[i] == '\\' && i + 1 < len - 1) {
+            ++i;
+            switch (text[i]) {
+                case 'n':
+                    result->push_back('\n');
+                    break;
+                case 't':
+                    result->push_back('\t');
+                    break;
+                case 'r':
+                    result->push_back('\r');
+                    break;
+                case '"':
+                    result->push_back('"');
+                    break;
+                case '\\':
+                    result->push_back('\\');
+                    break;
+                default:
+                    result->push_back(text[i]);
+                    break;
+            }
+        } else {
+            result->push_back(text[i]);
+        }
+    }
+    return result;
+}
 %}
 
 %%
@@ -32,8 +71,8 @@
 "select"                    { return SELECT; }
 "from"                      { return FROM; }
 "where"                     { return WHERE; }
-"true"                      { return TRUE_LIT; }
-"false"                     { return FALSE_LIT; }
+"true"                      { yylval.strVal = new std::string("true"); return TRUE_LIT; }
+"false"                     { yylval.strVal = new std::string("false"); return FALSE_LIT; }
 
 "->"                        { return ARROW; }
 "=="                        { return EQ; }
@@ -62,10 +101,10 @@
 ","                         { return COMMA; }
 "."                         { return DOT; }
 
-[0-9]+\.[0-9]+              { return FLOAT_LIT; }
-[0-9]+                      { return INT_LIT; }
-\"([^\"\\\n]|\\.)*\"        { return STRING_LIT; }
-[a-zA-Z_][a-zA-Z0-9_]*      { return ID; }
+[0-9]+\.[0-9]+              { yylval.strVal = new std::string(yytext); return FLOAT_LIT; }
+[0-9]+                      { yylval.strVal = new std::string(yytext); return INT_LIT; }
+\"([^\"\\\n]|\\.)*\"        { yylval.strVal = unescapeString(yytext, yyleng); return STRING_LIT; }
+[a-zA-Z_][a-zA-Z0-9_]*      { yylval.strVal = new std::string(yytext); return ID; }
 
 [ \t\r\n]+                  { }
 
