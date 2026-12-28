@@ -5,6 +5,10 @@ record Student {
     passed: bool;
 }
 
+func sum(a: int, b: int) -> int{
+    return a+b;
+}
+
 var students: table<Student>;
 
 func isHonorRoll(s: Student) -> bool {
@@ -19,8 +23,13 @@ run {
     insert into students Student { name: "Ion", age: 21, grade: 8.8, passed: false };
 
     update students set passed = true where grade >= 5.0;
+    update students set age = 22;
     topStudents = select from students (name, grade) where grade >= 9.0 && passed;
     select from students (name, age);
+
+    delete from students;
+
+    delete from students where age == 2;
 
     foreach (s in students) {
         if (isHonorRoll(s)) {
@@ -31,4 +40,5 @@ run {
     }
 
     Show(topStudents);
+    x;
 }
