@@ -1,0 +1,11 @@
+record Student {
+    name: string;
+    age: int;
+}
+
+var students: table<Student>;
+
+run {
+    update students set bad_set = 1 where bad_where == 1;
+    select from students (bad_sel);
+}

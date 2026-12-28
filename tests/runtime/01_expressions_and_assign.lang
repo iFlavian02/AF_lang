@@ -1,0 +1,26 @@
+run {
+    var x: int = 5;
+
+    Print(2 + 3 * 4);
+    Print((2 + 3) * 4);
+    Print(17 / 5);
+    Print(17 % 5);
+    Print(10 - 3 - 2);
+    Print(-x);
+    Print(-(2 + 3));
+    Print(-2.5);
+    Print(1.5 + 2.5 * 2.0);
+    Print(5.0 / 2.0);
+    Print("hello" + " " + "world");
+    Print(true || false && false);
+    Print(!false && (3 < 5));
+    Print(!(2 == 2));
+    Print(5 <= 5);
+    Print(4 > 9);
+    Print(4 >= 4);
+    Print("a" < "b");
+    Print(2 != 3);
+
+    x = x + 10;
+    Print(x);
+}

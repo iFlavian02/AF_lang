@@ -1,0 +1,35 @@
+record Point {
+    x: int;
+    y: int;
+}
+
+func getInt() -> int {
+    return 42;
+}
+
+func getFloat() -> float {
+    return 9.5;
+}
+
+func getStr() -> string {
+    return "ignored";
+}
+
+func getBool() -> bool {
+    return true;
+}
+
+func getPoint() -> Point {
+    return Point { x: 3, y: 4 };
+}
+
+run {
+    Print(getInt());
+    Print(getInt() + 7);
+    Print(getFloat());
+    Print(getFloat() + 1.5);
+    Print("[" + getStr() + "]");
+    Print(getBool());
+    Print(!getBool());
+    Print(getPoint());
+}

@@ -1,0 +1,26 @@
+record Student {
+    name: string;
+    age: int;
+}
+
+record AgeSummary {
+    name: string;
+    age: int;
+}
+
+var students: table<Student>;
+
+run {
+    var age: int = 99;
+    var min_age: int = 18;
+    var adults: table<AgeSummary>;
+
+    insert into students Student { name: "Ana", age: 17 };
+    insert into students Student { name: "Ion", age: 20 };
+
+    update students set age = age + 1 where age >= min_age;
+    adults = select from students (name, age) where age >= min_age;
+
+    Print(age);
+    Show(adults);
+}

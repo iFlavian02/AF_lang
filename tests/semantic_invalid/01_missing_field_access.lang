@@ -1,0 +1,9 @@
+record Student {
+    name: string;
+    age: int;
+}
+
+run {
+    var r: Student = Student { name: "Ana", age: 20 };
+    Print(r.nonexistent);
+}

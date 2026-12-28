@@ -1,0 +1,4 @@
+run {
+    var x: int = 10;
+    Print(x.field);
+}

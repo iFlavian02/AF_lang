@@ -1,0 +1,7 @@
+Ana
+20
+Iasi
+Ana-Maria
+21
+Cluj
+Person { name: "Ana-Maria", age: 21, addr: Address { city: "Cluj", zip: 700100 } }

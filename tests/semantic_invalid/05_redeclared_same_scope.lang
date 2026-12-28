@@ -1,0 +1,30 @@
+record DupRec {
+    a: int;
+}
+
+record DupRec {
+    b: int;
+}
+
+record Item {
+    dup_field: int;
+    dup_field: string;
+}
+
+func dupFunc() -> void {
+    return;
+}
+
+func dupFunc() -> void {
+    return;
+}
+
+func f(dup_param: int, dup_param: int) -> void {
+    return;
+}
+
+run {
+    var dup_var: int = 1;
+    var dup_var: int = 2;
+    Print(dup_var);
+}

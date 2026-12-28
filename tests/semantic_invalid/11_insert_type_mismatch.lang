@@ -1,0 +1,15 @@
+record Student {
+    name: string;
+    age: int;
+}
+
+record Course {
+    title: string;
+}
+
+var students: table<Student>;
+
+run {
+    var c: Course = Course { title: "Compilers" };
+    insert into students c;
+}

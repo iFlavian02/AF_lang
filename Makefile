@@ -33,4 +33,4 @@ clean:
 	rm -f $(PARSER_CPP) $(PARSER_HPP) $(LEXER_CPP) $(TARGET) build/*.o
 
 test: $(TARGET)
-	bash scripts/test_syntax.sh
+	bash scripts/test_all.sh

@@ -1,0 +1,41 @@
+record Student {
+    name: string;
+    age: int;
+    grade: float;
+    passed: bool;
+}
+
+record Summary {
+    name: string;
+    grade: float;
+}
+
+func passingGrade() -> float {
+    return 5.0;
+}
+
+var students: table<Student>;
+var archive: table<Student>;
+
+run {
+    var s1: Student = Student { name: "Ana", age: 20, grade: 9.5, passed: false };
+    var top: table<Summary>;
+
+    insert into students s1;
+    insert into students Student { name: "Ion", age: 21, grade: 4.5, passed: false };
+    insert into students Student { name: "Dan", age: 19, grade: 8.0, passed: false };
+    insert into archive s1;
+
+    update students set passed = true where grade >= 5.0;
+    update students set age = age + 1;
+    Show(students);
+
+    top = select from students (name, grade) where passed && grade >= 8.0;
+    Show(top);
+
+    delete from students where !passed;
+    Show(students);
+
+    delete from archive;
+    Show(archive);
+}

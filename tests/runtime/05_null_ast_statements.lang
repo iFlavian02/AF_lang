@@ -1,0 +1,33 @@
+record Item {
+    name: string;
+    qty: int;
+}
+
+var items: table<Item>;
+
+func helper(n: int) -> void {
+    Print(n);
+}
+
+run {
+    var x: int = 1;
+    var it: Item;
+
+    Print("start");
+    if (x == 1) {
+        x = 999;
+        Print(x);
+    } else {
+        x = 888;
+        Print(x);
+    }
+    insert into items Item { name: "Pen", qty: 3 };
+    helper(x);
+    foreach (it in items) {
+        Print(it.name);
+        x = 777;
+    }
+    update items set qty = qty + x;
+    Print(x);
+    Show(items);
+}

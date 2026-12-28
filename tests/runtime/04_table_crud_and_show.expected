@@ -1,0 +1,15 @@
+| name | age | grade | passed |
+|------|-----|-------|--------|
+| Ana  | 21  | 9.5   | true   |
+| Ion  | 22  | 4.5   | false  |
+| Dan  | 20  | 8.0   | true   |
+| name | grade |
+|------|-------|
+| Ana  | 9.5   |
+| Dan  | 8.0   |
+| name | age | grade | passed |
+|------|-----|-------|--------|
+| Ana  | 21  | 9.5   | true   |
+| Dan  | 20  | 8.0   | true   |
+| name | age | grade | passed |
+|------|-----|-------|--------|

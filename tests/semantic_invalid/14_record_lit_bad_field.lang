@@ -1,0 +1,14 @@
+record Student {
+    name: string;
+    age: int;
+    grade: float;
+}
+
+run {
+    var s1: Student = Student { name: "Ana", age: 20, grade: 9.0, extra: 1 };
+    var s2: Student = Student { name: "Ion", age: 21 };
+    var s3: Student = Student { name: "Dan", age: "twenty", grade: 7.5 };
+    Print(s1);
+    Print(s2);
+    Print(s3);
+}

@@ -1,0 +1,10 @@
+record Student {
+    name: string;
+    age: int;
+}
+
+var students: table<Student>;
+
+run {
+    delete from students where age + 1;
+}

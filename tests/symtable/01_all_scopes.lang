@@ -1,0 +1,22 @@
+record Student {
+    name: string;
+    age: int;
+    grade: float;
+}
+
+var base_bonus: int = 2;
+var students: table<Student>;
+
+func is_eligible(s: Student, min_age: int) -> bool {
+    var ok: bool = true;
+    return ok;
+}
+
+run {
+    var count: int = 0;
+    var s1: Student = Student { name: "Ana", age: 20, grade: 9.5 };
+
+    insert into students s1;
+    update students set age = age + base_bonus where grade >= 9.0;
+    count = 1;
+}

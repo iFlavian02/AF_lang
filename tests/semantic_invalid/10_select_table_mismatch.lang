@@ -1,0 +1,17 @@
+record Student {
+    name: string;
+    age: int;
+    grade: float;
+}
+
+record Summary {
+    name: string;
+    grade: float;
+}
+
+var students: table<Student>;
+
+run {
+    var summaryTbl: table<Summary>;
+    summaryTbl = select from students (name, age);
+}

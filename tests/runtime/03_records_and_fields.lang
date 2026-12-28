@@ -1,0 +1,31 @@
+record Address {
+    city: string;
+    zip: int;
+}
+
+record Person {
+    name: string;
+    age: int;
+    addr: Address;
+}
+
+run {
+    var p: Person = Person {
+        name: "Ana",
+        age: 20,
+        addr: Address { city: "Iasi", zip: 700100 }
+    };
+
+    Print(p.name);
+    Print(p.age);
+    Print(p.addr.city);
+
+    p.age = p.age + 1;
+    p.name = "Ana-Maria";
+    p.addr.city = "Cluj";
+
+    Print(p.name);
+    Print(p.age);
+    Print(p.addr.city);
+    Print(p);
+}
