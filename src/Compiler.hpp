@@ -1,0 +1,106 @@
+#ifndef COMPILER_HPP
+#define COMPILER_HPP
+
+#include "AST.hpp"
+#include "SymTable.hpp"
+#include "Types.hpp"
+
+#include <string>
+#include <vector>
+
+struct FieldInit {
+    std::string name;
+    ASTNode* value = nullptr;
+    int line = 0;
+};
+
+class Compiler {
+public:
+    Compiler();
+    Compiler(const Compiler&) = delete;
+    Compiler& operator=(const Compiler&) = delete;
+    ~Compiler();
+
+    void reportError(int line, const std::string& msg);
+    void recordSyntaxError();
+    int getSemanticErrorCount() const;
+    int getSyntaxErrorCount() const;
+    bool hasRuntimeError() const;
+    SymTable* getGlobalScope() const;
+    SymTable* getCurrentScope() const;
+    SymTable* getRunScope() const;
+    const std::vector<SymTable*>& getAllTables() const;
+
+    void enterRecordScope(const std::string& name, int line);
+    void addRecordField(const std::string& name, const TypeInfo& type, int line);
+    void exitRecordScope();
+
+    void beginFunc(const std::string& name, int line);
+    void addFuncParam(const std::string& name, const TypeInfo& type, int line);
+    void finalizeFunc(const TypeInfo& returnType, int line);
+
+    void enterRunScope();
+    void enterQueryScope(const std::string& kind, const std::string& tableName, int line);
+    void exitScope();
+
+    ASTNode* declareVar(const std::string& name, const TypeInfo& type, ASTNode* initAST, int line);
+    ASTNode* makeConstNode(const TypeInfo& type, const std::string& text, int line);
+    ASTNode* makeIdNode(const std::string& name, int line);
+    ASTNode* makeFieldAccessNode(const std::string& base, const std::string& field, int line);
+    ASTNode* makeFieldAccessNode(ASTNode* baseNode, const std::string& field, int line);
+    ASTNode* makeRecordLitNode(const std::string& recName, const std::vector<FieldInit>& fieldInits, int line);
+    ASTNode* makeUnaryOpNode(const std::string& op, ASTNode* operand, int line);
+    ASTNode* makeBinaryOpNode(const std::string& op, ASTNode* lhs, ASTNode* rhs, int line);
+    ASTNode* checkFuncCall(const std::string& name, const std::vector<ASTNode*>& argASTs, int line);
+    bool checkCondition(ASTNode* condAST, const std::string& contextName, int line);
+    void checkIfCondition(ASTNode* condAST, int line);
+    void checkForeach(const std::string& iterVar, const std::string& tableVar, int line);
+    void checkReturn(ASTNode* exprAST, int line);
+
+    ASTNode* makeAssignNode(ASTNode* lhsAST, ASTNode* rhsAST, int line);
+    ASTNode* makeInsertNode(const std::string& tableName, ASTNode* recordExprAST, int line);
+    ASTNode* makeUpdateFieldNode(const std::string& fieldName, ASTNode* exprAST, int line);
+    ASTNode* makeUpdateNode(const std::string& tableName, const std::vector<ASTNode*>& updateFields, ASTNode* condAST, int line);
+    ASTNode* makeDeleteNode(const std::string& tableName, ASTNode* condAST, int line);
+    ASTNode* makeSelectNode(const std::string& tableName, const std::vector<std::string>& fields, ASTNode* condAST, int line);
+    ASTNode* makePrintNode(ASTNode* exprAST, int line);
+    ASTNode* makeShowNode(ASTNode* tableExprAST, int line);
+
+    void finishProgram(const std::vector<ASTNode*>& globalInitASTs, const std::vector<ASTNode*>& runStmtASTs);
+    void finishProgram(std::vector<ASTNode*>* globalInitASTs, std::vector<ASTNode*>* runStmtASTs);
+
+    static void freeNode(ASTNode* node);
+    static void freeNodes(std::vector<ASTNode*>* nodes);
+
+private:
+    struct QueryScopeInfo {
+        SymTable* scope = nullptr;
+        std::string tableName;
+        RecordSymbol* recordSym = nullptr;
+        bool valid = false;
+    };
+
+    SymTable* globalScope;
+    SymTable* currentScope;
+    SymTable* runScope;
+    SymTable* activeFuncScope;
+    std::vector<SymTable*> allTables;
+    std::vector<QueryScopeInfo> queryStack;
+    int semanticErrors;
+    int syntaxErrors;
+    bool runtimeError;
+    int queryCounter;
+    bool inRecordDef;
+    bool pendingRecordValid;
+    RecordSymbol pendingRecord;
+    bool inFuncDef;
+    bool pendingFuncValid;
+    FuncSymbol pendingFunc;
+    TypeInfo currentFuncReturnType;
+
+    bool validateType(const TypeInfo& type, bool allowVoid, int line, const std::string& context);
+    bool checkAssignCompatibility(const std::string& targetLabel, const TypeInfo& lhsType, const ASTNode* rhsAST, int line);
+    RecordSymbol* resolveQueryTarget(const std::string& tableName, const std::string& queryKind, int line, TypeInfo& outTableType);
+};
+
+#endif
