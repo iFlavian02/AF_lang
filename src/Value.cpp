@@ -1,6 +1,8 @@
 #include "Value.hpp"
+#include "SymTable.hpp"
 
 #include <sstream>
+#include <unordered_set>
 
 namespace {
 
@@ -47,6 +49,52 @@ std::string padRight(const std::string& s, std::size_t width) {
         return s;
     }
     return s + std::string(width - s.size(), ' ');
+}
+
+Value defaultForImpl(const TypeInfo& type,
+                     const SymTable* globalScope,
+                     std::unordered_set<std::string>& visiting) {
+    switch (type.base) {
+        case BaseType::INT:
+            return Value::makeInt(0);
+        case BaseType::FLOAT:
+            return Value::makeFloat(0.0f);
+        case BaseType::STRING:
+            return Value::makeString("");
+        case BaseType::BOOL:
+            return Value::makeBool(false);
+        case BaseType::RECORD: {
+            RecordVal rec{type.recordName, {}, {}};
+            if (globalScope != nullptr && visiting.insert(type.recordName).second) {
+                const RecordSymbol* sym = globalScope->lookupRecord(type.recordName);
+                if (sym != nullptr) {
+                    for (const ParamInfo& field : sym->fields) {
+                        rec.fieldOrder.push_back(field.name);
+                        rec.fields.emplace(field.name, defaultForImpl(field.type, globalScope, visiting));
+                    }
+                }
+                visiting.erase(type.recordName);
+            }
+            return Value::makeRecord(rec);
+        }
+        case BaseType::TABLE: {
+            TableVal tbl{type.recordName, {}, {}};
+            if (globalScope != nullptr) {
+                const RecordSymbol* sym = globalScope->lookupRecord(type.recordName);
+                if (sym != nullptr) {
+                    for (const ParamInfo& field : sym->fields) {
+                        tbl.columns.push_back(field.name);
+                    }
+                }
+            }
+            return Value::makeTable(tbl);
+        }
+        case BaseType::VOID:
+            return Value::makeVoid();
+        case BaseType::ERROR:
+            return Value::makeError();
+    }
+    return Value::makeError();
 }
 
 }
@@ -163,26 +211,8 @@ Value Value::makeError() {
 }
 
 Value Value::defaultFor(const TypeInfo& type, const SymTable* globalScope) {
-    (void)globalScope;
-    switch (type.base) {
-        case BaseType::INT:
-            return makeInt(0);
-        case BaseType::FLOAT:
-            return makeFloat(0.0f);
-        case BaseType::STRING:
-            return makeString("");
-        case BaseType::BOOL:
-            return makeBool(false);
-        case BaseType::RECORD:
-            return makeRecord(RecordVal{type.recordName, {}, {}});
-        case BaseType::TABLE:
-            return makeTable(TableVal{type.recordName, {}, {}});
-        case BaseType::VOID:
-            return makeVoid();
-        case BaseType::ERROR:
-            return makeError();
-    }
-    return makeError();
+    std::unordered_set<std::string> visiting;
+    return defaultForImpl(type, globalScope, visiting);
 }
 
 const TypeInfo& Value::getType() const {
